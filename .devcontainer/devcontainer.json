@@ -1,0 +1,7 @@
+{
+  "name": "RoomBook",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": { "ghcr.io/devcontainers/features/node:2": { "version": "24" } },
+  "forwardPorts": [5173],
+  "portsAttributes": { "5173": { "label": "RoomBook", "onAutoForward": "openBrowser" } }
+}

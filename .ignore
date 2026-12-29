@@ -1,0 +1,3 @@
+# Checks for people, to run after an exercise. Search tools and most AI agents skip this folder,
+# so that they work from the mission and the code.
+/checks/
