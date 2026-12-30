@@ -9,8 +9,8 @@ from scripts.common import ask, confirm
 
 LIMIT = 12
 TASK = "Which room can Sara's team use on Friday for the workshop?"
-REQUESTS = """  search WORD     which files contain this word?
-  read FILE       what stands in this file?
+REQUESTS = """  search WORD     which files contain this word?   (WORD* also shows what stands in them)
+  read FILE       what stands in this file?        (FOLDER* reads all files of a folder)
   answer TEXT     I know it. The game ends"""
 
 # A small invented building. The answer is spread over several files.
@@ -36,12 +36,21 @@ def letters(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
+def details(names):
+    return "\n".join(f"{name}: {WORLD[name]}" for name in names)
+
+
 def search(word):
+    """Only the names of the files. With a star at the end, also what stands in them."""
     hits = [name for name, text in WORLD.items() if letters(word) in letters(name + text)]
-    return "\n".join(hits) or "Nothing found."
+    return (details(hits) if word.endswith("*") else "\n".join(hits)) or "Nothing found."
 
 
 def read(name):
+    """One file. With a star at the end, all files that start like this: rooms* or rooms/*."""
+    if name.endswith("*"):
+        hits = [key for key in WORLD if letters(key).startswith(letters(name))]
+        return details(hits) or f"There is no file {name}."
     hits = [key for key in WORLD if letters(key).endswith(letters(name))]
     return WORLD[hits[0]] if len(hits) == 1 else f"There is no file {name}."
 
