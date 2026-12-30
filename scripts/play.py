@@ -9,7 +9,7 @@ from scripts.common import ask, confirm
 
 LIMIT = 12
 TASK = "Which room can Sara's team use on Friday for the workshop?"
-REQUESTS = """  search WORD     which files contain this word?
+REQUESTS = """  search WORD     which files contain this word, and what stands in them?
   read FILE       what stands in this file?
   answer TEXT     I know it. The game ends"""
 
@@ -37,7 +37,11 @@ def letters(text):
 
 
 def search(word):
-    hits = [name for name, text in WORLD.items() if letters(word) in letters(name + text)]
+    hits = [
+        f"{name}: {text}"
+        for name, text in WORLD.items()
+        if letters(word) in letters(name + text)
+    ]
     return "\n".join(hits) or "Nothing found."
 
 
