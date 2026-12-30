@@ -41,15 +41,17 @@ def claude():
 
 
 def agents():
-    """Agents: implementer, tester and reviewer are there, and the reviewer cannot edit"""
-    for name in ("implementer", "tester", "reviewer"):
+    """Agents: all five are there, and explorer, planner and reviewer can only read"""
+    for name in ("explorer", "planner", "implementer", "tester", "reviewer"):
         top = head(ROOT / f".claude/agents/{name}.md")
         assert f"name: {name}" in top, f"the name in {name}.md has to be {name}"
         assert "description:" in top, f"{name}.md has no description: when is this agent used?"
-    tools = re.search(r"(?m)^tools:.*(?:\n\s+-.*)*", top)  # The last one is the reviewer.
-    assert tools, "reviewer.md has no line with tools, so the reviewer may use all of them"
-    for word in ("Edit", "Write", "Bash"):
-        assert word not in tools.group(), f"the reviewer may use {word}, so it can change files"
+        if name in ("implementer", "tester"):
+            continue
+        tools = re.search(r"(?m)^tools:.*(?:\n\s+-.*)*", top)
+        assert tools, f"{name}.md has no line with tools, so the {name} may use all of them"
+        for word in ("Edit", "Write", "Bash"):
+            assert word not in tools.group(), f"the {name} may use {word}, so it can change files"
 
 
 def skill():
