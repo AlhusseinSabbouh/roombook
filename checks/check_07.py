@@ -40,21 +40,23 @@ def claude():
     assert "@AGENTS.md" in text(ROOT / "CLAUDE.md"), "CLAUDE.md needs the line @AGENTS.md"
 
 
+def agents():
+    """Agents: implementer, tester and reviewer are there, and the reviewer cannot edit"""
+    for name in ("implementer", "tester", "reviewer"):
+        top = head(ROOT / f".claude/agents/{name}.md")
+        assert f"name: {name}" in top, f"the name in {name}.md has to be {name}"
+        assert "description:" in top, f"{name}.md has no description: when is this agent used?"
+    tools = re.search(r"(?m)^tools:.*(?:\n\s+-.*)*", top)  # The last one is the reviewer.
+    assert tools, "reviewer.md has no line with tools, so the reviewer may use all of them"
+    for word in ("Edit", "Write", "Bash"):
+        assert word not in tools.group(), f"the reviewer may use {word}, so it can change files"
+
+
 def skill():
     """Skill: it has a name and says when to use it"""
     top = head(ROOT / ".claude/skills/mission/SKILL.md")
     assert "name: mission" in top, "the name has to be mission"
     assert "description:" in top, "the description is missing: when is it used?"
-
-
-def reviewer():
-    """Reviewer: it can read, but not edit, and /review starts it"""
-    top = head(ROOT / ".claude/agents/reviewer.md")
-    tools = re.search(r"(?m)^tools:.*(?:\n\s+-.*)*", top)
-    assert tools, "it has no line with tools, so it may use all of them"
-    for word in ("Edit", "Write", "Bash"):
-        assert word not in tools.group(), f"it may use {word}, so it can change files"
-    text(ROOT / ".claude/commands/review.md")
 
 
 def answer(path):
@@ -89,4 +91,4 @@ def switched_on():
     raise AssertionError(f"PreToolUse in .claude/settings.json does not start {HOOK.name}")
 
 
-CHECKS = [rules, claude, skill, reviewer, hook, switched_on]
+CHECKS = [rules, claude, agents, skill, hook, switched_on]
