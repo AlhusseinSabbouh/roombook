@@ -1,0 +1,74 @@
+:root {
+  --ink: #1b1f3b;
+  --soft: #4a4e69;
+  --wall: #eef0f6;
+  --line: #d3d7e5;
+  --red: #b3261e;
+  --sign: 15rem;
+  font: 16px/1.4 Bahnschrift, 'DIN Alternate', 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--wall);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+/* Buttons and fields */
+button { padding: 0.5rem 1rem; border: 2px solid var(--ink); border-radius: 0.5rem; background: #fff; cursor: pointer; }
+button:hover { background: var(--wall); }
+button.main { background: var(--ink); color: #fff; }
+button.main:hover { background: var(--soft); }
+label { display: block; margin-bottom: 0.75rem; }
+input, select { width: 100%; padding: 0.5rem 0.75rem; border: 2px solid var(--soft); border-radius: 0.5rem; background: #fff; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.problem { margin: 0.75rem 0; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--red); color: #fff; }
+.card { padding: 1.5rem; border-radius: 0.75rem; background: #fff; }
+
+/* Page */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding: 0.75rem 2rem; background: var(--ink); color: #fff; }
+.top h1 { font-size: 1.75rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-left: auto; }
+.top a, .top button { padding: 0.5rem 1rem; border: 0; border-radius: 0.5rem; background: transparent; color: inherit; text-decoration: none; }
+.top a:hover, .top button:hover, .top .router-link-exact-active { background: #fff; color: var(--ink); }
+.top :focus-visible { outline-color: #fff; }
+main { max-width: 90rem; margin: 0 auto; padding: 1.5rem 2rem 3rem; }
+.sign-in { max-width: 24rem; margin: 3rem auto; }
+.sign-in h2 { margin-bottom: 1rem; }
+.day { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.day h2 { min-width: 17rem; font-size: 1.5rem; text-align: center; }
+.day input { width: auto; }
+
+/* Board */
+.board { display: grid; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.5rem; }
+.scale { display: flex; min-width: 64rem; padding-left: var(--sign); color: var(--soft); }
+.scale span { flex: 1; }
+.room { display: grid; grid-template-columns: var(--sign) 1fr; min-width: 64rem; min-height: 7rem; border-radius: 0.75rem; overflow: hidden; background: #fff; }
+.sign { display: flex; flex-direction: column; padding: 0.75rem 1rem; background: var(--room); color: var(--on-room); }
+.sign h3 { font-size: 1.5rem; line-height: 1.1; }
+.sign .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.5rem; }
+.sign button { padding: 0.15rem 0.6rem; border: 1px solid currentColor; background: transparent; color: inherit; }
+.sign button:hover, .sign button.main { background: var(--on-room); color: var(--room); }
+.sign :focus-visible { outline-color: var(--on-room); outline-offset: -4px; }
+.lane { position: relative; background: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 10%); }
+.lane.closed { background: repeating-linear-gradient(135deg, var(--line) 0 0.6rem, #fff 0.6rem 1.2rem); }
+.note { position: absolute; left: 1rem; top: 1rem; padding: 0.25rem 0.75rem; border-radius: 0.5rem; background: #fff; }
+.booking { position: absolute; top: 0.75rem; bottom: 0.75rem; padding: 0.4rem 0.5rem; border: 1px solid #fff; border-radius: 0.4rem; background: var(--room); color: var(--on-room); line-height: 1.2; overflow: hidden; }
+.booking strong, .booking span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.now { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--red); }
+
+/* Tables */
+table { width: 100%; margin-top: 1rem; border-collapse: collapse; border-radius: 0.75rem; overflow: hidden; background: #fff; }
+th, td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: var(--ink); color: #fff; }
+td.actions { text-align: right; white-space: nowrap; }
+td.actions button { padding: 0.25rem 0.75rem; }
+td.actions button + button { margin-left: 0.5rem; }
+.choice { display: flex; gap: 0.5rem; }
+
+/* Dialog */
+dialog { width: min(26rem, 92vw); padding: 1.5rem; border: 0; border-radius: 0.75rem; color: inherit; }
+dialog::backdrop { background: rgb(27 31 59 / 0.6); }
+dialog h2 { margin-bottom: 1rem; }
+.buttons { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+db.sqlite3
+node_modules/
+dist/
+.vite/
+setup.log
+.DS_Store

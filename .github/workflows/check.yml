@@ -1,0 +1,39 @@
+name: Check setup
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Set up and start (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call scripts\setup.bat --yes || exit /b 1
+          call scripts\run.bat --smoke --yes || exit /b 1
+      - name: Set up and start (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: |
+          bash scripts/setup.sh --yes
+          bash scripts/run.sh --smoke --yes
+      - name: Show the setup log if something failed
+        if: failure()
+        shell: bash
+        run: cat setup.log
